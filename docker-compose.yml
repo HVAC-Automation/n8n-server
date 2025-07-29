@@ -1,0 +1,25 @@
+version: '3.1'
+
+services:
+  n8n:
+    image: n8nio/n8n
+    env_file:
+      - .env
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=America/New_York
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=Qk6FQN!!sj
+      - N8N_ENCRYPTION_KEY=tRQ4zzBVKSn+cvz/ndR8AVmPkhRpH3EOxtmE+1+ULsU=
+      - N8N_HOST=serviq.ai
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - N8N_LISTEN_ADDRESS=0.0.0.0
+      - WEBHOOK_TUNNEL_URL=https://serviq.ai/
+      - WEBHOOK_URL= https://serviq.ai
+    volumes:
+      - ./data:/home/node/.n8n
+
